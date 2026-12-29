@@ -1,4 +1,4 @@
-import { fetchDownload } from "@/util/fetch";
+import { download } from "@/util/fetch";
 import { printHtml } from "@/print/print";
 import { tryCatch } from "@/util/throw";
 import { create } from "zustand";
@@ -22,24 +22,21 @@ const useWorkStore = create<WorkStore>((set, get) => ({
       set({ status: "loading" });
     }
 
-    const [error, html] = (await tryCatch(fetchDownload(url))) as [
-      Error,
-      string,
-    ];
-    if (error) {
+    const [error, html] = (await tryCatch(download(url))) as [Error, string];
+    if (!error) {
+      const [error] = await tryCatch(printHtml(html));
+      if (!error) {
+        set({ status: "idle" });
+      } else {
+        console.error(error);
+        set({ status: "error" });
+        return;
+      }
+    } else {
       console.error(error);
       set({ status: "error" });
       return;
     }
-
-    const [printError] = await tryCatch(printHtml(html));
-    if (printError) {
-      console.error(printError);
-      set({ status: "error" });
-      return;
-    }
-
-    set({ status: "idle" });
   },
 }));
 

@@ -1,6 +1,6 @@
-import { fetchDownload } from "@/util/fetch";
+import { download } from "@/util/fetch";
 
-describe("fetchDownload", () => {
+describe("download", () => {
   const fetchMock = jest.fn();
 
   beforeEach(() => {
@@ -9,7 +9,7 @@ describe("fetchDownload", () => {
   });
 
   it("should reject invalid URLs without fetching", async () => {
-    await expect(fetchDownload("https://example.com/x.html")).rejects.toThrow(
+    await expect(download("https://example.com/x.html")).rejects.toThrow(
       "Invalid download.",
     );
     expect(fetchMock).not.toHaveBeenCalled();
@@ -22,7 +22,7 @@ describe("fetchDownload", () => {
     });
 
     await expect(
-      fetchDownload(
+      download(
         "https://archiveofourown.org/downloads/1/Work.html?updated_at=5",
       ),
     ).resolves.toBe("<p>hi</p>");
@@ -37,14 +37,14 @@ describe("fetchDownload", () => {
   it("should throw on non-ok responses", async () => {
     fetchMock.mockResolvedValue({ ok: false, status: 404 });
     await expect(
-      fetchDownload("https://archiveofourown.org/downloads/1/Work.html"),
+      download("https://archiveofourown.org/downloads/1/Work.html"),
     ).rejects.toThrow("Download failed with status 404.");
   });
 
   it("should rethrow network errors", async () => {
     fetchMock.mockRejectedValue(new TypeError("Network down"));
     await expect(
-      fetchDownload("https://archiveofourown.org/downloads/1/Work.html"),
+      download("https://archiveofourown.org/downloads/1/Work.html"),
     ).rejects.toThrow("Network down");
   });
 });
