@@ -1,0 +1,17 @@
+# Miscellaneous
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+.atom/
+
+# Build
+/dist/
+/web-ext-artifacts/
+
+# npm
+node_modules/*
+
+# JUnit
+junit.xml

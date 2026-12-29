@@ -1,0 +1,38 @@
+{
+  "name": "AO3-Print",
+  "description": "Browser extension that adds a \"Print\" button next to the \"Download\" menu of works on Archive of Our Own. It opens the browser's print dialog, so you can print the work on a printer or choose \"Save as PDF\".. ",
+  "author": "Lukas Wigger",
+  "manifest_version": 3,
+  "version": "1.0.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "AO3-Print@Lukas-W",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://archiveofourown.org/*works/*"],
+      "js": ["work.js"]
+    }
+  ],
+  "icons": {
+    "500": "img/ao3.png"
+  },
+  "host_permissions": [
+    "https://archiveofourown.org/*",
+    "https://download.archiveofourown.org/*"
+  ],
+  "permissions": ["declarativeNetRequestWithHostAccess"],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "cors",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "ao3-print",
+  "version": "1.0.0",
+  "scripts": {
+    "build:esbuild": "node esbuild.config.mjs",
+    "build:web-ext": "web-ext build --source-dir=dist --overwrite-dest",
+    "build": "pnpm run build:esbuild && pnpm run build:web-ext",
+    "type-check": "tsc --build",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm exec jest --ci --testResultsProcessor=jest-junit"
+  },
+  "dependencies": {
+    "print-js": "^1.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "webextension-polyfill": "^0.12.0",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@eslint-react/eslint-plugin": "^5.30.10",
+    "@eslint/create-config": "3.3.0",
+    "@eslint/js": "^10.0.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/webextension-polyfill": "^0.12.6",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "esbuild": "^0.28.2",
+    "esbuild-plugin-copy": "^2.1.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-import-x": "^4.20.4",
+    "eslint-import-resolver-typescript": "^4.4.6",
+    "globals": "^17.15.1",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "jest-junit": "^17.0.0",
+    "prettier": "^3.10.3",
+    "ts-jest": "^29.4.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "web-ext": "^10.10.0"
+  }
+}
